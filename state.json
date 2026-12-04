@@ -1,14 +1,14 @@
 {
- "loc_idx": 7,
+ "loc_idx": 0,
  "loc_window": [
-  "Nasr City, Egypt",
-  "Maadi, Egypt"
+  "Heliopolis, Egypt",
+  "Hadayek October, Egypt"
  ],
- "kw_idx": 0,
+ "kw_idx": 2,
  "last_sweep": "2026-12-04",
  "tg_offset": 41463281,
  "last_msg_at": "2026-12-04 17:36",
- "last_cycle": "2026-12-04 20:04",
+ "last_cycle": "2026-12-04 21:35",
  "cycle_times": [
   "2026-12-04 14:20",
   "2026-12-04 14:22",
@@ -16,8 +16,9 @@
   "2026-12-04 17:36",
   "2026-12-04 17:45",
   "2026-12-04 19:00",
-  "2026-12-04 20:04"
+  "2026-12-04 20:04",
+  "2026-12-04 21:35"
  ],
- "ja_idx": 2,
- "schools_idx": 0
+ "ja_idx": 4,
+ "schools_idx": 6
 }
