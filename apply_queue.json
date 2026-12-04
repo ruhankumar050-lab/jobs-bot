@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 22:16",
+ "updated": "2026-12-04 20:30",
  "count": 3,
  "jobs": [
   {
@@ -12,8 +12,11 @@
    "url": "https://eg.linkedin.com/jobs/view/secondary-humanities-teacher-at-egypt-education-platform-eep-4493642587",
    "score": 4,
    "added": "2026-12-04 22:16",
-   "email": "",
-   "status": "no_email"
+   "email": "hr@eep-eg.com",
+   "status": "applied",
+   "applied_at": "2026-12-04 20:30",
+   "applied_to": "hr@eep-eg.com + recruitment@eep-eg.com (CC)",
+   "msg_id": "1a242bfb5ae8cde9"
   },
   {
    "id": "18d95c24f5503dc2",
@@ -25,8 +28,11 @@
    "url": "https://eg.linkedin.com/jobs/view/world-history-teacher-immediate-hiring-at-egypt-education-platform-eep-4488840289",
    "score": 4,
    "added": "2026-12-04 22:16",
-   "email": "",
-   "status": "no_email"
+   "email": "hr@eep-eg.com",
+   "status": "applied",
+   "applied_at": "2026-12-04 20:30",
+   "applied_to": "hr@eep-eg.com + recruitment@eep-eg.com (CC)",
+   "msg_id": "1a242bfb5ae8cde9"
   },
   {
    "id": "6a486d349d3af292",
@@ -38,8 +44,11 @@
    "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQc0w5Z3lweHAyeVlqYnctNWNCMkN0RUMtdFkwOEV5VkFDM2Q0bFZCZUNfWVI4LXZkRUZJRjVWS0FwSURGVUFRX1VFVTF1dExWSHBwcU82aE54bjB0NWI4VXlLdmpGajVJOTY4Y2FxbXBaaTlwbDU3aktHOUgxOFZFMjFhQS1VQmFTQjFVQkRlUTV3a2pJdTJaUTVSRUFfOG5jMjBsQXg4SHRWaE8wZXVZaXExTlE5dHlmR2dQNzhrbkcyamwyLWxXS2lZVGxpam9vVGFsVTFSOURVZnl4c05WVWVhdmdPbWVDOGQ4Q2NNRkoxVE5GazNjYk0yd0JDNW9RTThMR2FPWGtXSzdIbnRkaHRfQTZCY21jNUxMalJ0eWc1U0hZN0pnTVRGdVhUZmdmalRyai1R?oc=5",
    "score": 4,
    "added": "2026-12-04 22:16",
-   "email": "",
-   "status": "no_email"
+   "email": "hr@eep-eg.com",
+   "status": "applied",
+   "applied_at": "2026-12-04 20:30",
+   "applied_to": "hr@eep-eg.com + recruitment@eep-eg.com (CC)",
+   "msg_id": "1a242bfb5ae8cde9"
   }
  ]
 }
