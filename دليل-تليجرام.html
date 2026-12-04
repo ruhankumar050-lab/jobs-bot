@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل تشغيل قراءة جروبات تليجرام — بوت باب رزق</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d1420;color:#e9eef7;font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.9}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px}
+  h1{font-size:24px;margin:0 0 6px;background:linear-gradient(90deg,#7fc4ff,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:#93a7bf;font-size:14.5px;margin-bottom:22px}
+  .step{background:#131d2b;border:1px solid #223148;border-radius:14px;padding:18px 20px;margin:16px 0}
+  .step h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  .num{background:#1f6feb;color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+  ol,ul{margin:8px 0;padding-inline-start:22px}
+  li{margin:7px 0}
+  code{background:#0a1018;border:1px solid #24334a;color:#8fe3b0;padding:3px 8px;border-radius:6px;font-size:13.5px;direction:ltr;display:inline-block}
+  pre{background:#0a1018;border:1px solid #24334a;border-radius:10px;padding:14px;overflow-x:auto;direction:ltr;text-align:left;color:#8fe3b0;font-size:13.5px}
+  .hint{background:#16233a;border-inline-start:4px solid #3b82f6;padding:10px 14px;border-radius:8px;font-size:13.5px;color:#bcd0e8;margin:12px 0}
+  .warn{background:#2a1f0e;border-inline-start:4px solid #f59e0b;padding:10px 14px;border-radius:8px;font-size:13.5px;color:#ffd79a;margin:12px 0}
+  .ok{background:#0f2a1c;border-inline-start:4px solid #22c55e;padding:10px 14px;border-radius:8px;font-size:13.5px;color:#a7f3c4;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  td,th{border-bottom:1px solid #223148;padding:9px 8px;text-align:right}
+  th{color:#8fa4bd;font-size:12.5px}
+  .kbd{background:#223148;border-radius:5px;padding:1px 7px;font-size:13px;color:#cfe2ff}
+  a{color:#8ec5ff}
+  .foot{color:#7f93a9;font-size:12.5px;margin-top:26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>قراءة جروبات تليجرام بحسابك الشخصي — دليل بسيط</h1>
+  <div class="lead">الهدف: البرنامج يقرأ الجروبات اللي إنت عضو فيها (زي ما إنت شايفها) ويبعتلك بس الوظائف المناسبة.
+  <b>مفيش بوت جوه الجروب، ومفيش إذن من أي أدمن</b> — وللقراءة فقط.</div>
+
+  <div class="step">
+    <h2><span class="num">١</span> هات مفتاحين من تليجرام (مرة واحدة في العمر)</h2>
+    <ol>
+      <li>افتح من المتصفح: <a href="https://my.telegram.org" target="_blank"><code>https://my.telegram.org</code></a></li>
+      <li>اكتب <b>رقم موبايلك</b> اللي عليه تليجرام بالصيغة الدولية (مثال: <span class="kbd">+201012345678</span>) واضغط <b>Next</b>.</li>
+      <li>هيوصلك <b>كود</b> في تليجرام نفسه — اكتبه واضغط <b>Sign In</b> (لو عندك تحقق بخطوتين هيطلب كلمة السر بتاعتك).</li>
+      <li>اضغط على <b>API development tools</b>.</li>
+      <li>املا الخانات بأي بيانات وهمية بسيطة:
+        <ul>
+          <li><b>App title</b>: <span class="kbd">jobbot</span></li>
+          <li><b>Short name</b>: <span class="kbd">jobbot</span></li>
+          <li><b>Platform</b>: اختار <span class="kbd">Desktop</span></li>
+          <li><b>URL</b> و <b>Description</b>: سيبهم فاضيين</li>
+        </ul>
+        واضغط <b>Create application</b>.
+      </li>
+      <li>هتظهر صفحة فيها سطرين مهمين:
+        <ul>
+          <li><b>App api_id</b> → رقم (مثال <span class="kbd">1234567</span>)</li>
+          <li><b>App api_hash</b> → حروف وأرقام طويلة (مثال <span class="kbd">a1b2c3d4e5f6...</span>)</li>
+        </ul>
+        <b>انسخهم عندك.</b>
+      </li>
+    </ol>
+    <div class="warn">الـ api_hash ده سرّي — بيسمح بالدخول لحسابك، فمتشاركوش مع حد ومتحطوش في جروب.</div>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">٢</span> شغّل المعالج (أمر واحد بس)</h2>
+    <p>في مجلد <code>jobs-bot</code> افتح الطرفية (Terminal) واكتب:</p>
+    <pre>python3 setup_userbot.py</pre>
+    <p>المعالج هيسألك بالترتيب:</p>
+    <table>
+      <tr><th>السؤال</th><th>هتكتب إيه</th></tr>
+      <tr><td>الصق api_id هنا</td><td>الرقم اللي جبته في الخطوة ١</td></tr>
+      <tr><td>الصق api_hash هنا</td><td>النص الطويل اللي جبته</td></tr>
+      <tr><td>اكتب رقمك بالصيغة الدولية</td><td><code>+201012345678</code></td></tr>
+      <tr><td>اكتب الكود اللي وصلك في تليجرام</td><td>خمس أرقام بتوصل في تليجرام في نفس اللحظة</td></tr>
+    </table>
+    <div class="hint">الكود صالح حوالي ٥ دقايق. لو خلص الوقت، اقفل وشغّل نفس الأمر تاني — هيطلب كود جديد.</div>
+    <div class="ok">بعدها المعالج أوتوماتيك: يسجّل الدخول ✅ → يعرضلك <b>كل جروباتك</b> ✅ → يعمل قراءة تجريبية ويطلع الوظائف ✅</div>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">٣</span> تأكد إن جروباتك ظاهرة</h2>
+    <p>في آخر الخطوة ٢ هيطبع جدول فيه أسماء جروباتك. لو لقيت <b>«جروب معلمين — وظائف مدارس القاهرة الكبرى»</b> وجروب المناقشة في القايمة، يبقى تمام.</p>
+    <p>لو عايز تركّز على جروبات معينة بس، افتح <code>config.json</code> ولاقي:</p>
+    <pre>"userbot": {
+  "enabled": true,
+  "only_chats": ["وظائف مدارس", "معلمين"]
+}</pre>
+    <p>أي جزئية من اسم الجروب تحطها في <code>only_chats</code> — والبرنامج يقرأ اللي فيه الجزئية دي بس.</p>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">٤</span> سيب البوت شغال</h2>
+    <pre>python3 bot.py</pre>
+    <p>من هنا البوت كل ٢٥ دقيقة: يقرأ جروباتك + LinkedIn + Bayt + Wuzzuf + القنوات العامة، ويبعتلك الوظائف الجديدة على تليجرام.</p>
+    <div class="hint">أوامر مساعدة: <code>python3 userbot_scan.py --list</code> (الجروبات) · <code>python3 userbot_scan.py --scan</code> (قراءة فورية) · <code>python3 bot.py --once</code> (دورة واحدة).</div>
+  </div>
+
+  <div class="step">
+    <h2><span class="num">؟</span> أسئلة بتتكرر</h2>
+    <ul>
+      <li><b>ده آمن على حسابي؟</b> البرنامج بيقرأ الرسايل بس — مش بيبعت ولا ينضم ولا يعمل أي فعل. احتمال الحظر بييجي من الإرسال الجماعي، مش من القراءة.</li>
+      <li><b>هيظهر إني دخلت من جهاز جديد؟</b> أيوه، هتلاقي جلسة اسمها «JobBot» في <b>Settings → Devices</b>. لو حبيت تقفلها في أي وقت: اضغط عليها → <b>Terminate</b>.</li>
+      <li><b>عايز ألغي الموضوع خالص؟</b> امسح ملف <code>userbot.session</code> + اعمل Terminate للجلسة من تليجرام.</li>
+      <li><b>عندي تحقق بخطوتين؟</b> المعالج هيطلب كلمة السر بتاعتك مرة واحدة.</li>
+      <li><b>مش عايز كل ده؟</b> فيه بديل صفر إعداد: اعمَل <b>Forward</b> لأي بوست وظيفة إلى <code>@rezqkbot</code> وهو يفلتره ويحفظه فورًا.</li>
+    </ul>
+  </div>
+
+  <div class="foot">بوت «باب رزق» — مدرس دراسات اجتماعية / تاريخ · القاهرة الكبرى + 6 أكتوبر</div>
+</div>
+</body>
+</html>
