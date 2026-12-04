@@ -1,21 +1,22 @@
 {
- "loc_idx": 3,
+ "loc_idx": 5,
  "loc_window": [
-  "Sheikh Zayed City, Egypt",
-  "New Cairo, Egypt"
+  "Cairo, Egypt",
+  "Giza, Egypt"
  ],
- "kw_idx": 4,
+ "kw_idx": 6,
  "last_sweep": "2026-12-04",
  "tg_offset": 41463281,
  "last_msg_at": "2026-12-04 17:36",
- "last_cycle": "2026-12-04 17:45",
+ "last_cycle": "2026-12-04 19:00",
  "cycle_times": [
   "2026-12-04 14:20",
   "2026-12-04 14:22",
   "2026-12-04 16:30",
   "2026-12-04 17:36",
-  "2026-12-04 17:45"
+  "2026-12-04 17:45",
+  "2026-12-04 19:00"
  ],
- "ja_idx": 4,
- "schools_idx": 4
+ "ja_idx": 0,
+ "schools_idx": 2
 }
