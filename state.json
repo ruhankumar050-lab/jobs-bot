@@ -1,20 +1,21 @@
 {
- "loc_idx": 1,
+ "loc_idx": 3,
  "loc_window": [
-  "Hadayek October, Egypt",
-  "6th of October City, Egypt"
+  "Sheikh Zayed City, Egypt",
+  "New Cairo, Egypt"
  ],
- "kw_idx": 2,
+ "kw_idx": 4,
  "last_sweep": "2026-12-04",
  "tg_offset": 41463281,
  "last_msg_at": "2026-12-04 17:36",
- "last_cycle": "2026-12-04 17:36",
+ "last_cycle": "2026-12-04 17:45",
  "cycle_times": [
   "2026-12-04 14:20",
   "2026-12-04 14:22",
   "2026-12-04 16:30",
-  "2026-12-04 17:36"
+  "2026-12-04 17:36",
+  "2026-12-04 17:45"
  ],
- "ja_idx": 2,
- "schools_idx": 6
+ "ja_idx": 4,
+ "schools_idx": 4
 }

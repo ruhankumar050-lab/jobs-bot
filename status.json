@@ -1,10 +1,10 @@
 {
- "started": "2026-12-04 17:34",
+ "started": "2026-12-04 17:43",
  "sources": {
   "LinkedIn": {
    "ok": true,
-   "found": 4,
-   "note": "شغال — المناطق: Hadayek October، 6th of October City"
+   "found": 70,
+   "note": "شغال — المناطق: Sheikh Zayed City، New Cairo"
   },
   "Bayt": {
    "ok": true,
@@ -13,12 +13,12 @@
   },
   "Google News": {
    "ok": true,
-   "found": 34,
+   "found": 33,
    "note": "شغال"
   },
   "Wuzzuf (عبر Google News)": {
    "ok": true,
-   "found": 34,
+   "found": 33,
    "note": "شغال عبر فهرسة Google"
   },
   "Wuzzuf": {
@@ -33,7 +33,7 @@
   },
   "Jobs-Arab": {
    "ok": true,
-   "found": 8,
+   "found": 0,
    "note": "شغال"
   },
   "مواقع المدارس": {
@@ -48,12 +48,12 @@
   }
  },
  "errors": [],
- "finished": "2026-12-04 17:36",
- "duration_s": 123.1,
- "raw_found": 139,
- "relevant": 8,
- "new": 2,
+ "finished": "2026-12-04 17:45",
+ "duration_s": 151.0,
+ "raw_found": 196,
+ "relevant": 5,
+ "new": 0,
  "total_jobs": 12,
  "interval_minutes": 25,
- "next_run": "18:01"
+ "next_run": "18:10"
 }
