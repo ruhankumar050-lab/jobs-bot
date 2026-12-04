@@ -1,18 +1,20 @@
 {
- "loc_idx": 8,
+ "loc_idx": 1,
  "loc_window": [
-  "Maadi, Egypt",
-  "Heliopolis, Egypt"
+  "Hadayek October, Egypt",
+  "6th of October City, Egypt"
  ],
- "kw_idx": 0,
+ "kw_idx": 2,
  "last_sweep": "2026-12-04",
  "tg_offset": 41463281,
- "last_msg_at": "2026-12-04 16:30",
- "last_cycle": "2026-12-04 16:30",
+ "last_msg_at": "2026-12-04 17:36",
+ "last_cycle": "2026-12-04 17:36",
  "cycle_times": [
   "2026-12-04 14:20",
   "2026-12-04 14:22",
-  "2026-12-04 16:30"
+  "2026-12-04 16:30",
+  "2026-12-04 17:36"
  ],
- "ja_idx": 0
+ "ja_idx": 2,
+ "schools_idx": 6
 }
