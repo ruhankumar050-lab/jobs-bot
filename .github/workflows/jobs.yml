@@ -1,0 +1,58 @@
+name: jobs-bot
+
+# بيشتغل أوتوماتيك كل 20 دقيقة على سيرفرات GitHub المجانية — من غير أي جهاز عندك شغال
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch: {}   # تقدر تشغله بإيدك من تاب Actions
+
+permissions:
+  contents: write
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: تحميل التوكن من الإعدادات السرية
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          WA_PHONE: ${{ secrets.WA_PHONE }}
+          WA_KEY: ${{ secrets.WA_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os
+          c = json.load(open("config.json", encoding="utf-8"))
+          tg = c.setdefault("notify", {}).setdefault("telegram", {})
+          if os.environ.get("TG_TOKEN"): tg["bot_token"] = os.environ["TG_TOKEN"]
+          if os.environ.get("TG_CHAT"):  tg["chat_id"] = os.environ["TG_CHAT"]
+          wa = c["notify"].setdefault("whatsapp", {})
+          if os.environ.get("WA_PHONE"): wa["callmebot_phone"] = os.environ["WA_PHONE"]
+          if os.environ.get("WA_KEY"):   wa["callmebot_apikey"] = os.environ["WA_KEY"]
+          json.dump(c, open("config.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+
+      - name: دورة بحث واحدة
+        run: python bot.py --once
+
+      - name: حفظ قاعدة البيانات والإعدادات
+        run: |
+          python - <<'PY'
+          import sqlite3, os
+          if os.path.exists("jobs.db"):
+              con = sqlite3.connect("jobs.db")
+              con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+              con.close()
+          PY
+          git config user.name "jobs-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add jobs.db state.json status.json 2>/dev/null || true
+          git commit -m "cycle: $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "لا جديد"
+          git push || echo "مفيش تغيير"
