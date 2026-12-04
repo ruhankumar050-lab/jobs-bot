@@ -1,0 +1,171 @@
+{
+  "interval_minutes": 25,
+  "min_score": 2,
+  "keywords_en": [
+    "social studies teacher",
+    "history teacher",
+    "humanities teacher",
+    "geography teacher",
+    "social studies",
+    "social science teacher",
+    "citizenship teacher",
+    "history"
+  ],
+  "keywords_ar": [
+    "مدرس دراسات اجتماعية",
+    "معلم دراسات اجتماعية",
+    "مدرس تاريخ",
+    "معلم تاريخ",
+    "مدرس جغرافيا",
+    "مدرس اجتماعيات"
+  ],
+  "locations_linkedin": [
+    "6th of October City, Egypt",
+    "Sheikh Zayed City, Egypt",
+    "New Cairo, Egypt",
+    "Cairo, Egypt",
+    "Giza, Egypt",
+    "Nasr City, Egypt",
+    "Maadi, Egypt",
+    "Heliopolis, Egypt",
+    "Hadayek October, Egypt"
+  ],
+  "news_queries": [
+    "site:wuzzuf.net social studies",
+    "site:wuzzuf.net مدرس دراسات اجتماعية",
+    "site:wuzzuf.net مدرس تاريخ",
+    "site:wuzzuf.net social studies october",
+    "site:wuzzuf.net مدرس اكتوبر",
+    "site:wuzzuf.net humanities teacher cairo",
+    "وظائف مدارس 6 أكتوبر معلمين",
+    "مطلوب مدرسين مدارس اكتوبر",
+    "مطلوب مدرسين مدارس القاهرة دراسات اجتماعية",
+    "وظائف مدارس القاهرة معلمين تاريخ"
+  ],
+  "sources": {
+    "linkedin": true,
+    "bayt": true,
+    "googlenews": true,
+    "wuzzuf": true,
+    "telegram": true,
+    "userbot": true,
+    "jobsarab": true
+  },
+  "notify": {
+    "telegram": {
+      "bot_token": "",
+      "chat_id": ""
+    },
+    "whatsapp": {
+      "callmebot_phone": "",
+      "callmebot_apikey": ""
+    },
+    "max_items_per_message": 10
+  },
+  "quiet_hours": [
+    1,
+    7
+  ],
+  "request_timeout": 25,
+  "locations_per_cycle": 2,
+  "bayt_slugs": [
+    "social-studies-teacher",
+    "history-teacher",
+    "humanities-teacher",
+    "geography-teacher",
+    "social-science-teacher"
+  ],
+  "priority_areas": [
+    "6 أكتوبر",
+    "الشيخ زايد",
+    "حدائق أكتوبر"
+  ],
+  "daily_sweep": {
+    "enabled": true,
+    "hour": 9,
+    "links": [
+      [
+        "Wuzzuf — دراسات اجتماعية (القاهرة)",
+        "https://wuzzuf.net/search/jobs/?q=social%20studies&l=cairo"
+      ],
+      [
+        "Wuzzuf — مدرس تاريخ (القاهرة)",
+        "https://wuzzuf.net/search/jobs/?q=history%20teacher&l=cairo"
+      ],
+      [
+        "Wuzzuf — وظائف مدارس 6 أكتوبر",
+        "https://wuzzuf.net/search/jobs/?q=school&l=6th%20of%20october"
+      ],
+      [
+        "Wuzzuf — معلمين 6 أكتوبر",
+        "https://wuzzuf.net/search/jobs/?q=teacher&l=6th%20of%20october"
+      ],
+      [
+        "Indeed — دراسات اجتماعية القاهرة",
+        "https://eg.indeed.com/jobs?q=social+studies+teacher&l=Cairo"
+      ],
+      [
+        "OLX — وظائف تعليم",
+        "https://www.olx.com.eg/en/items/q-teacher"
+      ],
+      [
+        "فيسبوك — وظائف مدارس مصر",
+        "https://www.facebook.com/search/groups/?q=%D9%88%D8%B8%D8%A7%D8%A6%D9%81%20%D9%85%D8%AF%D8%A7%D8%B1%D8%B3%20%D9%85%D8%B5%D8%B1"
+      ],
+      [
+        "فيسبوك — وظائف 6 أكتوبر",
+        "https://www.facebook.com/search/groups/?q=%D9%88%D8%B8%D8%A7%D8%A6%D9%81%206%20%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1"
+      ]
+    ]
+  },
+  "telegram_channels": [
+    "jobst0",
+    "schools_jobs",
+    "jobs_egypt_now",
+    "egyptianjobs1",
+    "QenaLuxorJobs",
+    "eg_jobs"
+  ],
+  "telegram_channel_queries": [
+    "دراسات اجتماعية",
+    "مدرس تاريخ"
+  ],
+  "telegram_max_age_days": 60,
+  "telegram_group_reading": true,
+  "telegram_needs_bot_admin": [
+    [
+      "@teachersandadministrationsjobs",
+      "وظائف مدارس مدرسين وإداريين (دولي ولغات وعربي)"
+    ],
+    [
+      "@job20261",
+      "أحدث الوظائف في مختلف المجالات داخل مصر"
+    ],
+    [
+      "https://t.me/+bSxUq-YQ1bw2YWE0",
+      "جروب معلمين — الإعلان عن وظائف مدارس القاهرة الكبرى"
+    ],
+    [
+      "https://t.me/+VfbgdMqwbFBmZDc0",
+      "جروب المناقشة والاستفسارات"
+    ]
+  ],
+  "userbot": {
+    "enabled": true,
+    "api_id": "",
+    "api_hash": "",
+    "lookback_days": 3,
+    "msgs_per_chat": 80,
+    "only_chats": [],
+    "skip_chats": []
+  },
+  "heartbeat_hours": 8,
+  "jobsarab_queries": [
+    "دراسات اجتماعية",
+    "مدرس دراسات",
+    "مدرس تاريخ",
+    "معلم تاريخ",
+    "اجتماعيات",
+    "دراسات"
+  ]
+}
