@@ -40,7 +40,28 @@ jobs:
           PY
 
       - name: دورة بحث واحدة
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
         run: python bot.py --once
+
+      - name: تقديم أوتوماتيك بالجيميل
+        continue-on-error: true
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python mailer.py
+
+      - name: رادار الردود والفشل
+        continue-on-error: true
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python inbox.py
 
       - name: حفظ قاعدة البيانات والإعدادات
         run: |
@@ -53,6 +74,6 @@ jobs:
           PY
           git config user.name "jobs-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add jobs.db state.json status.json apply_queue.json 2>/dev/null || true
+          git add jobs.db state.json status.json apply_queue.json mailer_state.json bounced_addresses.txt 2>/dev/null || true
           git commit -m "cycle: $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "لا جديد"
           git push || echo "مفيش تغيير"
