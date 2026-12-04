@@ -1,0 +1,10 @@
+jobs.db
+jobs.db-wal
+jobs.db-shm
+bot.log
+status.json
+bot.pid
+__pycache__/
+userbot.session
+.ub_pending.json
+userbot_jobs.json
