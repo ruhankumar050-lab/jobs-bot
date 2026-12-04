@@ -1,0 +1,94 @@
+{
+ "schools": [
+  {
+   "name": "British International School Cairo (BISC)",
+   "site": "https://www.bisc.edu.eg",
+   "area": "6 أكتوبر",
+   "careers": ""
+  },
+  {
+   "name": "Modern English School Cairo (MES)",
+   "site": "https://www.mescairo.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": "https://www.mescairo.com/StaffVacancies.asp"
+  },
+  {
+   "name": "El Alsson British & American",
+   "site": "https://www.alsson.com",
+   "area": "الجيزة",
+   "careers": "https://www.alsson.com/employment"
+  },
+  {
+   "name": "Repton Cairo",
+   "site": "https://www.reptoncairo.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": "https://www.reptoncairo.com/careers"
+  },
+  {
+   "name": "Global Paradigm International School",
+   "site": "https://www.globalparadigmschools.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": ""
+  },
+  {
+   "name": "Canadian International School of Egypt (CISE)",
+   "site": "https://www.cise-egypt.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": ""
+  },
+  {
+   "name": "Maadi British International School (MBIS)",
+   "site": "https://www.mbisegypt.com",
+   "area": "المعادي",
+   "careers": ""
+  },
+  {
+   "name": "SABIS / International School of Choueifat Cairo",
+   "site": "https://www.sabis.net",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": "https://careers.sabis.net"
+  },
+  {
+   "name": "Notion International School",
+   "site": "https://www.notionis.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": ""
+  },
+  {
+   "name": "Modern Education Schools (MES)",
+   "site": "https://www.mes.edu.eg",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": ""
+  },
+  {
+   "name": "Cairo American College (CAC)",
+   "site": "https://www.cacegypt.org",
+   "area": "المعادي",
+   "careers": "https://www.cacegypt.org/index.php/working-at-cac"
+  },
+  {
+   "name": "Hayah International Academy",
+   "site": "https://www.hayahacademy.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": "https://hayahacademy.com/applications/"
+  },
+  {
+   "name": "Leaders International College",
+   "site": "https://www.leadersinternationalcollege.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": ""
+  },
+  {
+   "name": "Malvern College Egypt",
+   "site": "https://malverncollege.edu.eg",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": "https://malverncollege.edu.eg/staff.malverncollege.edu.eg/malverncollegeegypt/vacancies"
+  },
+  {
+   "name": "Bedayia International School",
+   "site": "https://www.bedayia.com",
+   "area": "التجمع/القاهرة الجديدة",
+   "careers": "https://www.bedayia.com/careers"
+  }
+ ]
+}
