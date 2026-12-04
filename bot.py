@@ -18,6 +18,7 @@ import html as _html
 import json
 import os
 import random
+import re
 import signal
 import sqlite3
 import subprocess
@@ -544,6 +545,12 @@ def run_cycle(cfg, con, send_alerts=True):
     new = save_jobs(con, uniq)
     log(f"دورة خلصت: {len(found)} خام → {len(uniq)} مناسب → {len(new)} جديد")
 
+    if uniq:
+        try:
+            export_apply_queue(uniq, cfg)
+        except Exception as e:
+            log(f"تعذر تحديث طابور التقديم: {e}")
+
     if new and send_alerts and not in_quiet_hours(cfg):
         notify(cfg, new)
         mark_notified(con, [j["id"] for j in new])
@@ -569,6 +576,84 @@ def run_cycle(cfg, con, send_alerts=True):
     except Exception:
         pass
     return status
+
+
+# ---------------------------------------------------------------- طابور التقديم
+APPLY_QUEUE_PATH = os.path.join(BASE, "apply_queue.json")
+_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+_BAD_MAIL = ("example.com", "sentry.io", "gstatic", "wixpress", "domain.com",
+             "email.com", "yourdomain", "sentry", "@2x", "noreply@linkedin",
+             # إيميلات مواقع التوظيف نفسها — مش جهة التوظيف
+             "@jobs-arab.com", "@bayt.com", "@linkedin.com", "@wuzzuf.net",
+             "@careerjet", "@tanqeeb", "@forasna", "@jobzella", "@olx",
+             "@indeed.com", "@jooble", "@glassdoor", "@facebook.com",
+             "@google.com", "@cloudflare", "@akamai", "@gstatic",
+             "@w3.org", "@schema.org", "@godaddy", "@namecheap")
+
+
+def find_contact_email(url):
+    """يستخرج إيميل التقديم من صفحة الوظيفة (hr@ / careers@ أولاً)."""
+    try:
+        body, status = S.http_get(url, timeout=20, retries=1)
+    except Exception:
+        return ""
+    if status != 200 or not body:
+        return ""
+    cands = [e.lower().rstrip(".") for e in _EMAIL_RE.findall(body)]
+    cands = [e for e in cands if not any(b in e for b in _BAD_MAIL)
+             and not e.endswith((".png", ".jpg", ".gif", ".webp"))]
+    if not cands:
+        return ""
+    pref = [e for e in cands if re.match(r"^(hr|careers?|jobs?|recruit|apply|vacanc|talent)",
+                                         e.split("@")[0])]
+    return (pref or cands)[0]
+
+
+def export_apply_queue(new_jobs, cfg):
+    """يكتب الوظائف الجديدة في apply_queue.json — بيقراها سكريبت جوجل ويقدّم أوتوماتيك."""
+    try:
+        old = json.load(open(APPLY_QUEUE_PATH, encoding="utf-8"))
+        if isinstance(old, dict):
+            old = old.get("jobs", [])
+    except Exception:
+        old = []
+    have = {j.get("url") for j in old}
+    added = 0
+    for j in new_jobs:
+        if j.get("url") in have:
+            continue
+        entry = {
+            "id": j.get("id") or S.job_id(j["url"], j["title"]),
+            "title": j.get("title", ""),
+            "company": j.get("company", ""),
+            "location": j.get("location", ""),
+            "area": j.get("area", ""),
+            "source": j.get("source", ""),
+            "url": j["url"],
+            "score": j.get("score", 0),
+            "added": now_str(),
+            "email": "",          # هيتحسب هنا لو الصفحة فيها إيميل
+            "status": "pending",  # pending / applied / no_email / failed
+        }
+        try:
+            entry["email"] = find_contact_email(j["url"])
+        except Exception:
+            entry["email"] = ""
+        if not entry["email"]:
+            entry["status"] = "no_email"
+        old.append(entry)
+        have.add(j["url"])
+        added += 1
+    old = old[-400:]
+    try:
+        with open(APPLY_QUEUE_PATH, "w", encoding="utf-8") as f:
+            json.dump({"updated": now_str(), "count": len(old), "jobs": old},
+                      f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        log(f"apply_queue: {e}")
+    if added:
+        log(f"طابور التقديم: +{added} وظيفة (منها {sum(1 for x in old[-added:] if x['email'])} بإيميل)")
+    return added
 
 
 # ------------------------------------------------------------------------ CLI
