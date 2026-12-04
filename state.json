@@ -1,17 +1,18 @@
 {
- "loc_idx": 6,
+ "loc_idx": 8,
  "loc_window": [
-  "Giza, Egypt",
-  "Nasr City, Egypt"
+  "Maadi, Egypt",
+  "Heliopolis, Egypt"
  ],
- "kw_idx": 6,
+ "kw_idx": 0,
  "last_sweep": "2026-12-04",
  "tg_offset": 41463281,
- "last_msg_at": "2026-12-04 14:20",
- "last_cycle": "2026-12-04 14:22",
+ "last_msg_at": "2026-12-04 16:30",
+ "last_cycle": "2026-12-04 16:30",
  "cycle_times": [
   "2026-12-04 14:20",
-  "2026-12-04 14:22"
+  "2026-12-04 14:22",
+  "2026-12-04 16:30"
  ],
- "ja_idx": 4
+ "ja_idx": 0
 }

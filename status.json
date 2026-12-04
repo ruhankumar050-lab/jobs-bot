@@ -1,24 +1,24 @@
 {
- "started": "2026-12-04 14:21",
+ "started": "2026-12-04 16:27",
  "sources": {
   "LinkedIn": {
    "ok": true,
-   "found": 100,
-   "note": "شغال — المناطق: Giza، Nasr City"
+   "found": 90,
+   "note": "شغال — المناطق: Maadi، Heliopolis"
   },
   "Bayt": {
-   "ok": false,
-   "found": 0,
-   "note": "خطأ [403, 403, 403, 403, 403, 403]"
+   "ok": true,
+   "found": 20,
+   "note": "شغال"
   },
   "Google News": {
    "ok": true,
-   "found": 32,
+   "found": 33,
    "note": "شغال"
   },
   "Wuzzuf (عبر Google News)": {
    "ok": true,
-   "found": 32,
+   "found": 33,
    "note": "شغال عبر فهرسة Google"
   },
   "Wuzzuf": {
@@ -33,7 +33,7 @@
   },
   "Jobs-Arab": {
    "ok": true,
-   "found": 0,
+   "found": 12,
    "note": "شغال"
   },
   "جروباتك (حسابك الشخصي)": {
@@ -43,12 +43,12 @@
   }
  },
  "errors": [],
- "finished": "2026-12-04 14:22",
- "duration_s": 91.5,
- "raw_found": 183,
- "relevant": 3,
- "new": 0,
- "total_jobs": 9,
+ "finished": "2026-12-04 16:30",
+ "duration_s": 169.0,
+ "raw_found": 206,
+ "relevant": 8,
+ "new": 4,
+ "total_jobs": 10,
  "interval_minutes": 25,
- "next_run": "14:47"
+ "next_run": "16:55"
 }
