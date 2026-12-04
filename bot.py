@@ -476,6 +476,23 @@ def run_cycle(cfg, con, send_alerts=True):
                                          "note": " · ".join(notes) or f"خطأ {codes}"}
         log(f"Jobs-Arab: {n} نتيجة ({picked})")
 
+    # مواقع المدارس الدولية والخاصة (صفحات التوظيف) — فيسبوك مقفول، فبنقرا مواقعهم
+    if cfg.get("sources", {}).get("schools", True):
+        try:
+            import schools as SC
+            sch_jobs = SC.scan(max_schools=int(cfg.get("schools_per_cycle", 6)))
+            found += sch_jobs
+            data = SC.load()
+            total = len(data.get("schools", []))
+            withcareers = len([s for s in data.get("schools", []) if s.get("careers")])
+            status["sources"]["مواقع المدارس"] = {
+                "ok": True, "found": len(sch_jobs),
+                "note": f"{withcareers}/{total} مدرسة بصفحة توظيف مقروءة"}
+            log(f"مواقع المدارس: {len(sch_jobs)} إشارة توظيف ({withcareers}/{total} مدرسة)")
+        except Exception as e:
+            status["sources"]["مواقع المدارس"] = {"ok": False, "found": 0, "note": str(e)[:70]}
+            log(f"مواقع المدارس: خطأ {str(e)[:70]}")
+
     # قراءة جروباتك بحسابك الشخصي (بدون أدمن ولا بوت)
     if cfg.get("sources", {}).get("userbot", True):
         ub_jobs, ub_note = run_userbot(cfg)
