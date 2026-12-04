@@ -49,7 +49,8 @@
     "wuzzuf": true,
     "telegram": true,
     "userbot": true,
-    "jobsarab": true
+    "jobsarab": true,
+    "schools": true
   },
   "notify": {
     "telegram": {
@@ -167,5 +168,6 @@
     "معلم تاريخ",
     "اجتماعيات",
     "دراسات"
-  ]
+  ],
+  "schools_per_cycle": 6
 }
